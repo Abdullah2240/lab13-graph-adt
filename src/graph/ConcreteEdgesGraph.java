@@ -4,6 +4,7 @@
 package graph;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -11,21 +12,21 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.TreeSet;
 
 /**
- * An implementation of Graph.
+ * An implementation of Graph, which stores the graph as a set of vertex labels
+ * and a list of edges.
  *
  * <p>PS2 instructions: you MUST use the provided rep.
  */
-public class ConcreteEdgesGraph implements Graph<String> {
+public class ConcreteEdgesGraph<L> implements Graph<L> {
 
-    private final Set<String> vertices = new HashSet<>();
-    private final List<Edge> edges = new ArrayList<>();
+    private final Set<L> vertices = new HashSet<>();
+    private final List<Edge<L>> edges = new ArrayList<>();
 
     // Abstraction function:
     //   AF(vertices, edges) = the weighted directed graph whose vertex labels are
-    //     the strings in vertices, and which has an edge from e.getSource() to
+    //     the labels in vertices, and which has an edge from e.getSource() to
     //     e.getTarget() with weight e.getWeight() for each Edge e in edges
     // Representation invariant:
     //   vertices and edges are not null, and neither contains null
@@ -34,7 +35,8 @@ public class ConcreteEdgesGraph implements Graph<String> {
     //   no two edges in edges have the same (source, target) pair
     // Safety from rep exposure:
     //   both fields are private and final
-    //   String labels and Edge objects are immutable, so sharing them is safe
+    //   labels of type L are immutable (required by Graph) and Edge objects are
+    //     immutable, so sharing them with clients is safe
     //   vertices() returns an unmodifiable copy of the vertex set
     //   sources() and targets() build and return new maps
     //   no method returns or accepts the edges list itself
@@ -48,14 +50,13 @@ public class ConcreteEdgesGraph implements Graph<String> {
     private void checkRep() {
         assert vertices != null && edges != null;
         assert !vertices.contains(null);
-        Set<String> pairs = new HashSet<>();
-        for (Edge edge : edges) {
+        Set<List<L>> pairs = new HashSet<>();
+        for (Edge<L> edge : edges) {
             assert edge != null;
             assert vertices.contains(edge.getSource()) : "edge source not a vertex: " + edge;
             assert vertices.contains(edge.getTarget()) : "edge target not a vertex: " + edge;
             assert edge.getWeight() > 0 : "edge weight not positive: " + edge;
-            // "\0" cannot be confused with label text, so each pair gives one key
-            assert pairs.add(edge.getSource() + "\0" + edge.getTarget()) : "duplicate edge: " + edge;
+            assert pairs.add(Arrays.asList(edge.getSource(), edge.getTarget())) : "duplicate edge: " + edge;
         }
     }
     
@@ -64,9 +65,9 @@ public class ConcreteEdgesGraph implements Graph<String> {
      * 
      * @return the index of that edge in edges, or -1 if there is none
      */
-    private int indexOf(String source, String target) {
+    private int indexOf(L source, L target) {
         for (int i = 0; i < edges.size(); i++) {
-            Edge edge = edges.get(i);
+            Edge<L> edge = edges.get(i);
             if (edge.getSource().equals(source) && edge.getTarget().equals(target)) {
                 return i;
             }
@@ -74,7 +75,7 @@ public class ConcreteEdgesGraph implements Graph<String> {
         return -1;
     }
     
-    @Override public boolean add(String vertex) {
+    @Override public boolean add(L vertex) {
         if (vertex == null) {
             throw new IllegalArgumentException("vertex label must not be null");
         }
@@ -83,7 +84,7 @@ public class ConcreteEdgesGraph implements Graph<String> {
         return added;
     }
     
-    @Override public int set(String source, String target, int weight) {
+    @Override public int set(L source, L target, int weight) {
         if (source == null || target == null) {
             throw new IllegalArgumentException("vertex labels must not be null");
         }
@@ -99,7 +100,7 @@ public class ConcreteEdgesGraph implements Graph<String> {
         } else {
             vertices.add(source);
             vertices.add(target);
-            Edge edge = new Edge(source, target, weight);
+            Edge<L> edge = new Edge<>(source, target, weight);
             if (index >= 0) {
                 edges.set(index, edge); // Edge is immutable, so replace it
             } else {
@@ -110,7 +111,7 @@ public class ConcreteEdgesGraph implements Graph<String> {
         return previous;
     }
     
-    @Override public boolean remove(String vertex) {
+    @Override public boolean remove(L vertex) {
         if (!vertices.remove(vertex)) {
             return false;
         }
@@ -119,13 +120,13 @@ public class ConcreteEdgesGraph implements Graph<String> {
         return true;
     }
     
-    @Override public Set<String> vertices() {
+    @Override public Set<L> vertices() {
         return Collections.unmodifiableSet(new HashSet<>(vertices));
     }
     
-    @Override public Map<String, Integer> sources(String target) {
-        Map<String, Integer> result = new HashMap<>();
-        for (Edge edge : edges) {
+    @Override public Map<L, Integer> sources(L target) {
+        Map<L, Integer> result = new HashMap<>();
+        for (Edge<L> edge : edges) {
             if (edge.getTarget().equals(target)) {
                 result.put(edge.getSource(), edge.getWeight());
             }
@@ -133,9 +134,9 @@ public class ConcreteEdgesGraph implements Graph<String> {
         return result;
     }
     
-    @Override public Map<String, Integer> targets(String source) {
-        Map<String, Integer> result = new HashMap<>();
-        for (Edge edge : edges) {
+    @Override public Map<L, Integer> targets(L source) {
+        Map<L, Integer> result = new HashMap<>();
+        for (Edge<L> edge : edges) {
             if (edge.getSource().equals(source)) {
                 result.put(edge.getTarget(), edge.getWeight());
             }
@@ -146,31 +147,39 @@ public class ConcreteEdgesGraph implements Graph<String> {
     /**
      * Return a human-readable form of this graph: two lines,
      * {@code "vertices: [a, b, c]"} then {@code "edges: [a -> b (5), b -> c (2)]"},
-     * separated by a single {@code '\n'}. Vertex labels are sorted in String
-     * order, and edges are sorted by source label, then by target label. Each
-     * edge is written as {@code "source -> target (weight)"}.
+     * separated by a single {@code '\n'}. Labels are written with their own
+     * toString() and sorted by that text; edges are sorted by source label,
+     * then by target label. Each edge is written as
+     * {@code "source -> target (weight)"}.
      * 
      * @return the vertices and weighted edges of this graph, as described above
      */
     @Override public String toString() {
-        List<Edge> sorted = new ArrayList<>(edges);
-        sorted.sort(Comparator.comparing(Edge::getSource).thenComparing(Edge::getTarget));
-        return "vertices: " + new TreeSet<>(vertices) + "\nedges: " + sorted;
+        List<String> labels = new ArrayList<>();
+        for (L vertex : vertices) {
+            labels.add(String.valueOf(vertex));
+        }
+        Collections.sort(labels);
+        List<Edge<L>> sorted = new ArrayList<>(edges);
+        sorted.sort(Comparator.comparing((Edge<L> edge) -> String.valueOf(edge.getSource()))
+                .thenComparing(edge -> String.valueOf(edge.getTarget())));
+        return "vertices: " + labels + "\nedges: " + sorted;
     }
     
 }
 
 /**
- * An immutable weighted directed edge between two vertices labelled by strings.
+ * An immutable weighted directed edge between two vertices with labels of an
+ * immutable type L.
  * This class is internal to the rep of ConcreteEdgesGraph.
  *
  * <p>PS2 instructions: the specification and implementation of this class is
  * up to you.
  */
-class Edge {
+class Edge<L> {
 
-    private final String source;
-    private final String target;
+    private final L source;
+    private final L target;
     private final int weight;
 
     // Abstraction function:
@@ -181,8 +190,8 @@ class Edge {
     //   weight >= 0
     // Safety from rep exposure:
     //   all fields are private and final
-    //   source and target are Strings and weight is an int, all immutable,
-    //   so returning them from the getters cannot expose the rep
+    //   source and target have an immutable label type L and weight is an
+    //   int, so returning them from the getters cannot expose the rep
 
     /**
      * Make an edge.
@@ -192,7 +201,7 @@ class Edge {
      * @param weight weight of the edge, nonnegative
      * @throws IllegalArgumentException if source or target is null, or weight is negative
      */
-    public Edge(String source, String target, int weight) {
+    public Edge(L source, L target, int weight) {
         if (source == null || target == null) {
             throw new IllegalArgumentException("edge endpoints must not be null");
         }
@@ -212,12 +221,12 @@ class Edge {
     }
 
     /** @return the label of the vertex this edge starts at */
-    public String getSource() {
+    public L getSource() {
         return source;
     }
 
     /** @return the label of the vertex this edge ends at */
-    public String getTarget() {
+    public L getTarget() {
         return target;
     }
 

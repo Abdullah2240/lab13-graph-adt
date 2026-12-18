@@ -25,7 +25,7 @@ public class ConcreteVerticesGraphTest extends GraphInstanceTest {
      * Provide a ConcreteVerticesGraph for tests in GraphInstanceTest.
      */
     @Override public Graph<String> emptyInstance() {
-        return new ConcreteVerticesGraph();
+        return new ConcreteVerticesGraph<>();
     }
 
     /*
@@ -99,7 +99,7 @@ public class ConcreteVerticesGraphTest extends GraphInstanceTest {
     // covers: ordinary label, no targets
     @Test
     public void testVertexNew() {
-        Vertex vertex = new Vertex("a");
+        Vertex<String> vertex = new Vertex<>("a");
         assertEquals("a", vertex.getLabel());
         assertEquals(Collections.emptyMap(), vertex.getTargets());
     }
@@ -107,19 +107,19 @@ public class ConcreteVerticesGraphTest extends GraphInstanceTest {
     // covers: empty-string label
     @Test
     public void testVertexEmptyLabel() {
-        assertEquals("", new Vertex("").getLabel());
+        assertEquals("", new Vertex<>("").getLabel());
     }
 
     // covers: null label
     @Test(expected = IllegalArgumentException.class)
     public void testVertexNullLabel() {
-        new Vertex(null);
+        new Vertex<String>(null);
     }
 
     // covers: weight > 0, edge absent then present, several targets, self-loop
     @Test
     public void testVertexSetTargetAddAndUpdate() {
-        Vertex vertex = new Vertex("a");
+        Vertex<String> vertex = new Vertex<>("a");
         assertEquals(0, vertex.setTarget("b", 5));
         assertEquals(0, vertex.setTarget("a", 1));
         assertEquals("expected previous weight", 5, vertex.setTarget("b", 6));
@@ -132,7 +132,7 @@ public class ConcreteVerticesGraphTest extends GraphInstanceTest {
     // covers: weight = 0, edge present and edge absent
     @Test
     public void testVertexSetTargetZeroRemoves() {
-        Vertex vertex = new Vertex("a");
+        Vertex<String> vertex = new Vertex<>("a");
         vertex.setTarget("b", 5);
         assertEquals(5, vertex.setTarget("b", 0));
         assertEquals(Collections.emptyMap(), vertex.getTargets());
@@ -143,19 +143,19 @@ public class ConcreteVerticesGraphTest extends GraphInstanceTest {
     // covers: negative weight
     @Test(expected = IllegalArgumentException.class)
     public void testVertexSetTargetNegativeWeight() {
-        new Vertex("a").setTarget("b", -3);
+        new Vertex<>("a").setTarget("b", -3);
     }
 
     // covers: null target
     @Test(expected = IllegalArgumentException.class)
     public void testVertexSetTargetNullTarget() {
-        new Vertex("a").setTarget(null, 3);
+        new Vertex<String>("a").setTarget(null, 3);
     }
 
     // covers: getTargets() result is a copy
     @Test
     public void testVertexGetTargetsIsCopy() {
-        Vertex vertex = new Vertex("a");
+        Vertex<String> vertex = new Vertex<>("a");
         vertex.setTarget("b", 5);
         Map<String, Integer> targets = vertex.getTargets();
         targets.put("z", 1);
@@ -166,7 +166,7 @@ public class ConcreteVerticesGraphTest extends GraphInstanceTest {
     // covers: toString with no targets and with several targets out of order
     @Test
     public void testVertexToString() {
-        Vertex vertex = new Vertex("a");
+        Vertex<String> vertex = new Vertex<>("a");
         assertEquals("a -> []", vertex.toString());
         vertex.setTarget("c", 2);
         vertex.setTarget("b", 5);

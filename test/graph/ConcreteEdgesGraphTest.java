@@ -21,7 +21,7 @@ public class ConcreteEdgesGraphTest extends GraphInstanceTest {
      * Provide a ConcreteEdgesGraph for tests in GraphInstanceTest.
      */
     @Override public Graph<String> emptyInstance() {
-        return new ConcreteEdgesGraph();
+        return new ConcreteEdgesGraph<>();
     }
 
     /*
@@ -91,7 +91,7 @@ public class ConcreteEdgesGraphTest extends GraphInstanceTest {
     // covers: distinct endpoints, positive weight
     @Test
     public void testEdgeGetters() {
-        Edge edge = new Edge("a", "b", 5);
+        Edge<String> edge = new Edge<>("a", "b", 5);
         assertEquals("a", edge.getSource());
         assertEquals("b", edge.getTarget());
         assertEquals(5, edge.getWeight());
@@ -100,12 +100,12 @@ public class ConcreteEdgesGraphTest extends GraphInstanceTest {
     // covers: self-loop, weight 0, empty labels, largest weight
     @Test
     public void testEdgeBoundaryValues() {
-        Edge loop = new Edge("x", "x", 0);
+        Edge<String> loop = new Edge<>("x", "x", 0);
         assertEquals("x", loop.getSource());
         assertEquals("x", loop.getTarget());
         assertEquals(0, loop.getWeight());
 
-        Edge big = new Edge("", "", Integer.MAX_VALUE);
+        Edge<String> big = new Edge<>("", "", Integer.MAX_VALUE);
         assertEquals("", big.getSource());
         assertEquals(Integer.MAX_VALUE, big.getWeight());
     }
@@ -113,26 +113,26 @@ public class ConcreteEdgesGraphTest extends GraphInstanceTest {
     // covers: null source
     @Test(expected = IllegalArgumentException.class)
     public void testEdgeNullSource() {
-        new Edge(null, "b", 1);
+        new Edge<String>(null, "b", 1);
     }
 
     // covers: null target
     @Test(expected = IllegalArgumentException.class)
     public void testEdgeNullTarget() {
-        new Edge("a", null, 1);
+        new Edge<String>("a", null, 1);
     }
 
     // covers: negative weight
     @Test(expected = IllegalArgumentException.class)
     public void testEdgeNegativeWeight() {
-        new Edge("a", "b", -1);
+        new Edge<>("a", "b", -1);
     }
 
     // covers: toString of an ordinary edge and a self-loop
     @Test
     public void testEdgeToString() {
-        assertEquals("a -> b (5)", new Edge("a", "b", 5).toString());
-        assertEquals("x -> x (12)", new Edge("x", "x", 12).toString());
+        assertEquals("a -> b (5)", new Edge<>("a", "b", 5).toString());
+        assertEquals("x -> x (12)", new Edge<>("x", "x", 12).toString());
     }
 
 }

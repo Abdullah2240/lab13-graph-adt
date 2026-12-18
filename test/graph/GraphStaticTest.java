@@ -5,7 +5,9 @@ package graph;
 
 import static org.junit.Assert.*;
 
+import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashSet;
 
 import org.junit.Test;
 
@@ -33,6 +35,17 @@ public class GraphStaticTest {
                 Collections.emptySet(), Graph.empty().vertices());
     }
     
-    // TODO test other vertex label types in Problem 3.2
-    
+    //   other vertex label types
+    //     Integer labels: add, set, sources, targets work with non-String labels
+
+    @Test
+    public void testEmptyWithIntegerLabels() {
+        Graph<Integer> graph = Graph.empty();
+        assertTrue(graph.add(1));
+        assertEquals(0, graph.set(1, 2, 5));
+        assertEquals(new HashSet<>(Arrays.asList(1, 2)), graph.vertices());
+        assertEquals(Collections.singletonMap(2, 5), graph.targets(1));
+        assertEquals(Collections.singletonMap(1, 5), graph.sources(2));
+    }
+
 }
