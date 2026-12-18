@@ -4,9 +4,13 @@
 package graph;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeMap;
 
 /**
  * An implementation of Graph.
@@ -40,46 +44,126 @@ public class ConcreteVerticesGraph implements Graph<String> {
 
     /** Check that the rep invariant holds. */
     private void checkRep() {
-        throw new RuntimeException("not implemented");
+        assert vertices != null;
+        Set<String> labels = new HashSet<>();
+        for (Vertex vertex : vertices) {
+            assert vertex != null;
+            assert labels.add(vertex.getLabel()) : "duplicate label: " + vertex.getLabel();
+        }
+        for (Vertex vertex : vertices) {
+            for (String target : vertex.getTargets().keySet()) {
+                assert labels.contains(target) : "edge to missing vertex: " + vertex;
+            }
+        }
     }
-
+    
+    /**
+     * Find the vertex with a label.
+     * 
+     * @return the index of the Vertex labelled label in vertices, or -1 if none
+     */
+    private int indexOf(String label) {
+        for (int i = 0; i < vertices.size(); i++) {
+            if (vertices.get(i).getLabel().equals(label)) {
+                return i;
+            }
+        }
+        return -1;
+    }
+    
     @Override public boolean add(String vertex) {
-        throw new RuntimeException("not implemented");
+        if (vertex == null) {
+            throw new IllegalArgumentException("vertex label must not be null");
+        }
+        if (indexOf(vertex) >= 0) {
+            return false;
+        }
+        vertices.add(new Vertex(vertex));
+        checkRep();
+        return true;
     }
-
+    
     @Override public int set(String source, String target, int weight) {
-        throw new RuntimeException("not implemented");
+        if (source == null || target == null) {
+            throw new IllegalArgumentException("vertex labels must not be null");
+        }
+        if (weight < 0) {
+            throw new IllegalArgumentException("weight must be nonnegative: " + weight);
+        }
+        int index = indexOf(source);
+        if (weight == 0) {
+            // removing: the graph is not otherwise modified, so add no vertices
+            int previous = index < 0 ? 0 : vertices.get(index).setTarget(target, 0);
+            checkRep();
+            return previous;
+        }
+        add(source);
+        add(target);
+        int previous = vertices.get(indexOf(source)).setTarget(target, weight);
+        checkRep();
+        return previous;
     }
-
+    
     @Override public boolean remove(String vertex) {
-        throw new RuntimeException("not implemented");
+        int index = indexOf(vertex);
+        if (index < 0) {
+            return false;
+        }
+        vertices.remove(index);
+        for (Vertex other : vertices) {
+            other.setTarget(vertex, 0);
+        }
+        checkRep();
+        return true;
     }
-
+    
     @Override public Set<String> vertices() {
-        throw new RuntimeException("not implemented");
+        Set<String> labels = new HashSet<>();
+        for (Vertex vertex : vertices) {
+            labels.add(vertex.getLabel());
+        }
+        return Collections.unmodifiableSet(labels);
     }
-
+    
     @Override public Map<String, Integer> sources(String target) {
-        throw new RuntimeException("not implemented");
+        Map<String, Integer> result = new HashMap<>();
+        for (Vertex vertex : vertices) {
+            Integer weight = vertex.getTargets().get(target);
+            if (weight != null) {
+                result.put(vertex.getLabel(), weight);
+            }
+        }
+        return result;
     }
-
+    
     @Override public Map<String, Integer> targets(String source) {
-        throw new RuntimeException("not implemented");
+        int index = indexOf(source);
+        return index < 0 ? new HashMap<>() : vertices.get(index).getTargets();
     }
-
+    
     /**
      * Return a human-readable form of this graph: two lines,
      * {@code "vertices: [a, b, c]"} then {@code "edges: [a -> b (5), b -> c (2)]"},
      * separated by a single {@code '\n'}. Vertex labels are sorted in String
      * order, and edges are sorted by source label, then by target label. Each
      * edge is written as {@code "source -> target (weight)"}.
-     *
+     * 
      * @return the vertices and weighted edges of this graph, as described above
      */
     @Override public String toString() {
-        throw new RuntimeException("not implemented");
+        Map<String, Vertex> byLabel = new TreeMap<>();
+        for (Vertex vertex : vertices) {
+            byLabel.put(vertex.getLabel(), vertex);
+        }
+        List<String> edges = new ArrayList<>();
+        for (Vertex vertex : byLabel.values()) {
+            for (Map.Entry<String, Integer> edge : new TreeMap<>(vertex.getTargets()).entrySet()) {
+                edges.add(vertex.getLabel() + " -> " + edge.getKey() + " (" + edge.getValue() + ")");
+            }
+        }
+        return "vertices: " + byLabel.keySet() + "\nedges: " + edges;
     }
-
+    
 }
 
 /**
@@ -94,7 +178,7 @@ public class ConcreteVerticesGraph implements Graph<String> {
 class Vertex {
 
     private final String label;
-    private final Map<String, Integer> targets = new java.util.HashMap<>();
+    private final Map<String, Integer> targets = new HashMap<>();
 
     // Abstraction function:
     //   AF(label, targets) = the vertex labelled label, with an outgoing edge to
@@ -114,18 +198,25 @@ class Vertex {
      * @throws IllegalArgumentException if label is null
      */
     public Vertex(String label) {
+        if (label == null) {
+            throw new IllegalArgumentException("vertex label must not be null");
+        }
         this.label = label;
-        throw new RuntimeException("not implemented");
+        checkRep();
     }
 
     /** Check that the rep invariant holds. */
     private void checkRep() {
-        throw new RuntimeException("not implemented");
+        assert label != null && targets != null;
+        for (Map.Entry<String, Integer> edge : targets.entrySet()) {
+            assert edge.getKey() != null;
+            assert edge.getValue() != null && edge.getValue() > 0 : "weight not positive: " + edge;
+        }
     }
 
     /** @return the label of this vertex */
     public String getLabel() {
-        throw new RuntimeException("not implemented");
+        return label;
     }
 
     /**
@@ -136,7 +227,7 @@ class Vertex {
      *         this vertex
      */
     public Map<String, Integer> getTargets() {
-        throw new RuntimeException("not implemented");
+        return new HashMap<>(targets);
     }
 
     /**
@@ -150,7 +241,15 @@ class Vertex {
      * @throws IllegalArgumentException if target is null or weight is negative
      */
     public int setTarget(String target, int weight) {
-        throw new RuntimeException("not implemented");
+        if (target == null) {
+            throw new IllegalArgumentException("target label must not be null");
+        }
+        if (weight < 0) {
+            throw new IllegalArgumentException("weight must be nonnegative: " + weight);
+        }
+        Integer previous = weight == 0 ? targets.remove(target) : targets.put(target, weight);
+        checkRep();
+        return previous == null ? 0 : previous;
     }
 
     /**
@@ -161,7 +260,11 @@ class Vertex {
      * @return a human-readable form of this vertex
      */
     @Override public String toString() {
-        throw new RuntimeException("not implemented");
+        List<String> edges = new ArrayList<>();
+        for (Map.Entry<String, Integer> edge : new TreeMap<>(targets).entrySet()) {
+            edges.add(edge.getKey() + " (" + edge.getValue() + ")");
+        }
+        return label + " -> " + edges;
     }
 
 }
