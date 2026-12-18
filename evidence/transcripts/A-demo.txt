@@ -1,0 +1,49 @@
+Lab13/ps2 % java -ea -cp build/classes graph.GraphDemo
+== ConcreteEdgesGraph
+add("a")              -> true
+add("a") again        -> false
+set("a", "b", 5)      -> 0
+set("b", "c", 2)      -> 0
+set("c", "a", 4)      -> 0
+set("a", "b", 9)      -> 5   (previous weight)
+targets("a")          -> {b=9}
+sources("a")          -> {c=4}
+  toString():
+    vertices: [a, b, c]
+    edges: [a -> b (9), b -> c (2), c -> a (4)]
+set("b", "c", 0)      -> 2   (edge removed)
+remove("c")           -> true
+remove("c") again     -> false
+vertices().add("z")   -> UnsupportedOperationException
+targets("a").put(z)   -> graph unchanged: {b=9}
+  toString():
+    vertices: [a, b]
+    edges: [a -> b (9)]
+
+== ConcreteVerticesGraph
+add("a")              -> true
+add("a") again        -> false
+set("a", "b", 5)      -> 0
+set("b", "c", 2)      -> 0
+set("c", "a", 4)      -> 0
+set("a", "b", 9)      -> 5   (previous weight)
+targets("a")          -> {b=9}
+sources("a")          -> {c=4}
+  toString():
+    vertices: [a, b, c]
+    edges: [a -> b (9), b -> c (2), c -> a (4)]
+set("b", "c", 0)      -> 2   (edge removed)
+remove("c")           -> true
+remove("c") again     -> false
+vertices().add("z")   -> UnsupportedOperationException
+targets("a").put(z)   -> graph unchanged: {b=9}
+  toString():
+    vertices: [a, b]
+    edges: [a -> b (9)]
+
+== Edge
+new Edge("a", "b", 5)  -> a -> b (5)
+new Edge(null, "b", 1) -> IllegalArgumentException: edge endpoints must not be null
+new Edge("a", "b", -1) -> IllegalArgumentException: edge weight must be nonnegative: -1
+
+[exit code 0]

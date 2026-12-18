@@ -1,0 +1,50 @@
+Lab13/ps2 % ../../mac-tools/run-tests.sh . \
+      graph.ConcreteEdgesGraphTest,graph.ConcreteVerticesGraphTest
+(Edge, Vertex and both graphs still stubs that throw "not implemented";
+ failure stack traces left out)
+.
++-- JUnit Jupiter [OK]
++-- JUnit Vintage [OK]
+| +-- ConcreteEdgesGraphTest [OK]
+| | +-- testToStringAfterChanges [X]
+| | +-- testEdgeNullSource [X] (RuntimeException, not IAE)
+| | +-- testEdgeNullTarget [X] (RuntimeException, not IAE)
+| | +-- testEdgeToString [X]
+| | +-- testToStringEmpty [X]
+| | +-- testEdgeGetters [X]
+| | +-- testEdgeNegativeWeight [X] (RuntimeException, not IAE)
+| | +-- testToStringVerticesOnly [X]
+| | +-- testToStringVerticesAndEdges [X]
+| | +-- testEdgeBoundaryValues [X]
+| | +-- testSetZeroRemovesEdge [X]
+| | +-- testSetBothDirections [X]
+| | +-- testAddLabelsAreCaseSensitive [X]
+| | +-- testSetZeroNoEdgeDoesNotAddVertices [X]
+| | +-- testSetSelfLoop [X]
+| | +-- testSetNewEdgeAddsVertices [X]
+| | +-- testAddDuplicateVertex [X]
+| | +-- testSetUpdatesWeight [X]
+| | +-- testAddToEmptyGraph [X]
+| | +-- testRemoveIsolatedVertex [X]
+| | +-- testAddVertexAlreadyAddedBySet [X]
+| | +-- testSetNewEdgeOneVertexNew [X]
+| | +-- testInitialVerticesEmpty [X]
+| | +-- testVerticesTracksChanges [X]
+| | +-- testAddSeveralVertices [X]
+| | +-- testAssertionsEnabled [OK]
+| | +-- testSetZeroNoEdgeKeepsOtherEdges [X]
+| | +-- testRemoveVertexWithEdges [X]
+| | +-- testRemoveVertexWithSelfLoop [X]
+| | +-- testRemoveFromEmptyGraph [X]
+| | +-- testRemoveThenAddAgain [X]
+| | +-- testSetSameWeightAgain [X]
+| | +-- testSourcesTargetsResultDoesNotExposeGraph [X]
+| | +-- testSourcesTargetsAfterEdgeRemoved [X]
+| | +-- testVerticesResultDoesNotExposeGraph [X]
+| | +-- testSourcesTargetsManyEdges [X]
+| | +-- testRemoveMissingVertex [X]
+| | +-- testSetNewEdgeBetweenExistingVertices [X]
+| | +-- testSourcesTargetsMissingLabel [X]
+| | '-- testSourcesTargetsIsolatedVertex [X]
+
+(continued in the next figure)

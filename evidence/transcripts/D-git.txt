@@ -1,0 +1,14 @@
+Lab13/ps2 % git log --oneline --reverse
+4b7e583 Add MIT 6.005 PS2 starter code
+b3023d4 Problem 1: tests for Graph<String>; Edge and Vertex specs and tests (red: 81 of 83 fail on stubs)
+f4dc889 Problem 2.1: implement ConcreteEdgesGraph and Edge
+e548c8d Problem 2.2: implement ConcreteVerticesGraph and Vertex (green: 83 of 83 pass)
+1e301f9 Make both graphs generic and implement Graph.empty() (Problem 3 part, for GraphStaticTest): 86 of 86 pass
+179b816 Add GraphDemo and the evidence script used for the lab report
+
+Lab13/ps2 % git remote -v
+origin	https://github.com/Abdullah2240/lab13-graph-adt.git (fetch)
+origin	https://github.com/Abdullah2240/lab13-graph-adt.git (push)
+
+Lab13/ps2 % git ls-remote --heads origin
+179b8162753b3327dc9c8c70f281c1b6cfce1271	refs/heads/main
