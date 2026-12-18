@@ -1,0 +1,724 @@
+.
++-- JUnit Jupiter [OK]
++-- JUnit Vintage [OK]
+| +-- ConcreteEdgesGraphTest [OK]
+| | +-- testToStringAfterChanges [X] not implemented
+| | +-- testEdgeNullSource [X] Unexpected exception, expected<java.lang.IllegalArgumentException> but was<java.lang.RuntimeException>
+| | +-- testEdgeNullTarget [X] Unexpected exception, expected<java.lang.IllegalArgumentException> but was<java.lang.RuntimeException>
+| | +-- testEdgeToString [X] not implemented
+| | +-- testToStringEmpty [X] not implemented
+| | +-- testEdgeGetters [X] not implemented
+| | +-- testEdgeNegativeWeight [X] Unexpected exception, expected<java.lang.IllegalArgumentException> but was<java.lang.RuntimeException>
+| | +-- testToStringVerticesOnly [X] not implemented
+| | +-- testToStringVerticesAndEdges [X] not implemented
+| | +-- testEdgeBoundaryValues [X] not implemented
+| | +-- testSetZeroRemovesEdge [X] not implemented
+| | +-- testSetBothDirections [X] not implemented
+| | +-- testAddLabelsAreCaseSensitive [X] not implemented
+| | +-- testSetZeroNoEdgeDoesNotAddVertices [X] not implemented
+| | +-- testSetSelfLoop [X] not implemented
+| | +-- testSetNewEdgeAddsVertices [X] not implemented
+| | +-- testAddDuplicateVertex [X] not implemented
+| | +-- testSetUpdatesWeight [X] not implemented
+| | +-- testAddToEmptyGraph [X] not implemented
+| | +-- testRemoveIsolatedVertex [X] not implemented
+| | +-- testAddVertexAlreadyAddedBySet [X] not implemented
+| | +-- testSetNewEdgeOneVertexNew [X] not implemented
+| | +-- testInitialVerticesEmpty [X] not implemented
+| | +-- testVerticesTracksChanges [X] not implemented
+| | +-- testAddSeveralVertices [X] not implemented
+| | +-- testAssertionsEnabled [OK]
+| | +-- testSetZeroNoEdgeKeepsOtherEdges [X] not implemented
+| | +-- testRemoveVertexWithEdges [X] not implemented
+| | +-- testRemoveVertexWithSelfLoop [X] not implemented
+| | +-- testRemoveFromEmptyGraph [X] not implemented
+| | +-- testRemoveThenAddAgain [X] not implemented
+| | +-- testSetSameWeightAgain [X] not implemented
+| | +-- testSourcesTargetsResultDoesNotExposeGraph [X] not implemented
+| | +-- testSourcesTargetsAfterEdgeRemoved [X] not implemented
+| | +-- testVerticesResultDoesNotExposeGraph [X] not implemented
+| | +-- testSourcesTargetsManyEdges [X] not implemented
+| | +-- testRemoveMissingVertex [X] not implemented
+| | +-- testSetNewEdgeBetweenExistingVertices [X] not implemented
+| | +-- testSourcesTargetsMissingLabel [X] not implemented
+| | '-- testSourcesTargetsIsolatedVertex [X] not implemented
+| '-- ConcreteVerticesGraphTest [OK]
+|   +-- testVertexSetTargetZeroRemoves [X] not implemented
+|   +-- testVertexGetTargetsIsCopy [X] not implemented
+|   +-- testToStringAfterChanges [X] not implemented
+|   +-- testVertexSetTargetNegativeWeight [X] Unexpected exception, expected<java.lang.IllegalArgumentException> but was<java.lang.RuntimeException>
+|   +-- testVertexNew [X] not implemented
+|   +-- testVertexEmptyLabel [X] not implemented
+|   +-- testToStringEmpty [X] not implemented
+|   +-- testVertexNullLabel [X] Unexpected exception, expected<java.lang.IllegalArgumentException> but was<java.lang.RuntimeException>
+|   +-- testVertexToString [X] not implemented
+|   +-- testVertexSetTargetAddAndUpdate [X] not implemented
+|   +-- testToStringVerticesOnly [X] not implemented
+|   +-- testToStringVerticesAndEdges [X] not implemented
+|   +-- testVertexSetTargetNullTarget [X] Unexpected exception, expected<java.lang.IllegalArgumentException> but was<java.lang.RuntimeException>
+|   +-- testSetZeroRemovesEdge [X] not implemented
+|   +-- testSetBothDirections [X] not implemented
+|   +-- testAddLabelsAreCaseSensitive [X] not implemented
+|   +-- testSetZeroNoEdgeDoesNotAddVertices [X] not implemented
+|   +-- testSetSelfLoop [X] not implemented
+|   +-- testSetNewEdgeAddsVertices [X] not implemented
+|   +-- testAddDuplicateVertex [X] not implemented
+|   +-- testSetUpdatesWeight [X] not implemented
+|   +-- testAddToEmptyGraph [X] not implemented
+|   +-- testRemoveIsolatedVertex [X] not implemented
+|   +-- testAddVertexAlreadyAddedBySet [X] not implemented
+|   +-- testSetNewEdgeOneVertexNew [X] not implemented
+|   +-- testInitialVerticesEmpty [X] not implemented
+|   +-- testVerticesTracksChanges [X] not implemented
+|   +-- testAddSeveralVertices [X] not implemented
+|   +-- testAssertionsEnabled [OK]
+|   +-- testSetZeroNoEdgeKeepsOtherEdges [X] not implemented
+|   +-- testRemoveVertexWithEdges [X] not implemented
+|   +-- testRemoveVertexWithSelfLoop [X] not implemented
+|   +-- testRemoveFromEmptyGraph [X] not implemented
+|   +-- testRemoveThenAddAgain [X] not implemented
+|   +-- testSetSameWeightAgain [X] not implemented
+|   +-- testSourcesTargetsResultDoesNotExposeGraph [X] not implemented
+|   +-- testSourcesTargetsAfterEdgeRemoved [X] not implemented
+|   +-- testVerticesResultDoesNotExposeGraph [X] not implemented
+|   +-- testSourcesTargetsManyEdges [X] not implemented
+|   +-- testRemoveMissingVertex [X] not implemented
+|   +-- testSetNewEdgeBetweenExistingVertices [X] not implemented
+|   +-- testSourcesTargetsMissingLabel [X] not implemented
+|   '-- testSourcesTargetsIsolatedVertex [X] not implemented
+'-- JUnit Platform Suite [OK]
+
+Failures (81):
+  JUnit Vintage:ConcreteEdgesGraphTest:testToStringAfterChanges
+    MethodSource [className = 'graph.ConcreteEdgesGraphTest', methodName = 'testToStringAfterChanges', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteEdgesGraph.checkRep(ConcreteEdgesGraph.java:45)
+       graph.ConcreteEdgesGraph.<init>(ConcreteEdgesGraph.java:40)
+       graph.ConcreteEdgesGraphTest.emptyInstance(ConcreteEdgesGraphTest.java:24)
+       graph.ConcreteEdgesGraphTest.testToStringAfterChanges(ConcreteEdgesGraphTest.java:69)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteEdgesGraphTest:testEdgeNullSource
+    MethodSource [className = 'graph.ConcreteEdgesGraphTest', methodName = 'testEdgeNullSource', methodParameterTypes = '']
+    => java.lang.Exception: Unexpected exception, expected<java.lang.IllegalArgumentException> but was<java.lang.RuntimeException>
+       graph.Edge.<init>(ConcreteEdgesGraph.java:123)
+       graph.ConcreteEdgesGraphTest.testEdgeNullSource(ConcreteEdgesGraphTest.java:116)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteEdgesGraphTest:testEdgeNullTarget
+    MethodSource [className = 'graph.ConcreteEdgesGraphTest', methodName = 'testEdgeNullTarget', methodParameterTypes = '']
+    => java.lang.Exception: Unexpected exception, expected<java.lang.IllegalArgumentException> but was<java.lang.RuntimeException>
+       graph.Edge.<init>(ConcreteEdgesGraph.java:123)
+       graph.ConcreteEdgesGraphTest.testEdgeNullTarget(ConcreteEdgesGraphTest.java:122)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteEdgesGraphTest:testEdgeToString
+    MethodSource [className = 'graph.ConcreteEdgesGraphTest', methodName = 'testEdgeToString', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.Edge.<init>(ConcreteEdgesGraph.java:123)
+       graph.ConcreteEdgesGraphTest.testEdgeToString(ConcreteEdgesGraphTest.java:134)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteEdgesGraphTest:testToStringEmpty
+    MethodSource [className = 'graph.ConcreteEdgesGraphTest', methodName = 'testToStringEmpty', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteEdgesGraph.checkRep(ConcreteEdgesGraph.java:45)
+       graph.ConcreteEdgesGraph.<init>(ConcreteEdgesGraph.java:40)
+       graph.ConcreteEdgesGraphTest.emptyInstance(ConcreteEdgesGraphTest.java:24)
+       graph.ConcreteEdgesGraphTest.testToStringEmpty(ConcreteEdgesGraphTest.java:40)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteEdgesGraphTest:testEdgeGetters
+    MethodSource [className = 'graph.ConcreteEdgesGraphTest', methodName = 'testEdgeGetters', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.Edge.<init>(ConcreteEdgesGraph.java:123)
+       graph.ConcreteEdgesGraphTest.testEdgeGetters(ConcreteEdgesGraphTest.java:94)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteEdgesGraphTest:testEdgeNegativeWeight
+    MethodSource [className = 'graph.ConcreteEdgesGraphTest', methodName = 'testEdgeNegativeWeight', methodParameterTypes = '']
+    => java.lang.Exception: Unexpected exception, expected<java.lang.IllegalArgumentException> but was<java.lang.RuntimeException>
+       graph.Edge.<init>(ConcreteEdgesGraph.java:123)
+       graph.ConcreteEdgesGraphTest.testEdgeNegativeWeight(ConcreteEdgesGraphTest.java:128)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteEdgesGraphTest:testToStringVerticesOnly
+    MethodSource [className = 'graph.ConcreteEdgesGraphTest', methodName = 'testToStringVerticesOnly', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteEdgesGraph.checkRep(ConcreteEdgesGraph.java:45)
+       graph.ConcreteEdgesGraph.<init>(ConcreteEdgesGraph.java:40)
+       graph.ConcreteEdgesGraphTest.emptyInstance(ConcreteEdgesGraphTest.java:24)
+       graph.ConcreteEdgesGraphTest.testToStringVerticesOnly(ConcreteEdgesGraphTest.java:46)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteEdgesGraphTest:testToStringVerticesAndEdges
+    MethodSource [className = 'graph.ConcreteEdgesGraphTest', methodName = 'testToStringVerticesAndEdges', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteEdgesGraph.checkRep(ConcreteEdgesGraph.java:45)
+       graph.ConcreteEdgesGraph.<init>(ConcreteEdgesGraph.java:40)
+       graph.ConcreteEdgesGraphTest.emptyInstance(ConcreteEdgesGraphTest.java:24)
+       graph.ConcreteEdgesGraphTest.testToStringVerticesAndEdges(ConcreteEdgesGraphTest.java:56)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteEdgesGraphTest:testEdgeBoundaryValues
+    MethodSource [className = 'graph.ConcreteEdgesGraphTest', methodName = 'testEdgeBoundaryValues', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.Edge.<init>(ConcreteEdgesGraph.java:123)
+       graph.ConcreteEdgesGraphTest.testEdgeBoundaryValues(ConcreteEdgesGraphTest.java:103)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteEdgesGraphTest:testSetZeroRemovesEdge
+    MethodSource [className = 'graph.ConcreteEdgesGraphTest', methodName = 'testSetZeroRemovesEdge', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteEdgesGraph.checkRep(ConcreteEdgesGraph.java:45)
+       graph.ConcreteEdgesGraph.<init>(ConcreteEdgesGraph.java:40)
+       graph.ConcreteEdgesGraphTest.emptyInstance(ConcreteEdgesGraphTest.java:24)
+       graph.GraphInstanceTest.testSetZeroRemovesEdge(GraphInstanceTest.java:184)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteEdgesGraphTest:testSetBothDirections
+    MethodSource [className = 'graph.ConcreteEdgesGraphTest', methodName = 'testSetBothDirections', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteEdgesGraph.checkRep(ConcreteEdgesGraph.java:45)
+       graph.ConcreteEdgesGraph.<init>(ConcreteEdgesGraph.java:40)
+       graph.ConcreteEdgesGraphTest.emptyInstance(ConcreteEdgesGraphTest.java:24)
+       graph.GraphInstanceTest.testSetBothDirections(GraphInstanceTest.java:214)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteEdgesGraphTest:testAddLabelsAreCaseSensitive
+    MethodSource [className = 'graph.ConcreteEdgesGraphTest', methodName = 'testAddLabelsAreCaseSensitive', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteEdgesGraph.checkRep(ConcreteEdgesGraph.java:45)
+       graph.ConcreteEdgesGraph.<init>(ConcreteEdgesGraph.java:40)
+       graph.ConcreteEdgesGraphTest.emptyInstance(ConcreteEdgesGraphTest.java:24)
+       graph.GraphInstanceTest.testAddLabelsAreCaseSensitive(GraphInstanceTest.java:123)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteEdgesGraphTest:testSetZeroNoEdgeDoesNotAddVertices
+    MethodSource [className = 'graph.ConcreteEdgesGraphTest', methodName = 'testSetZeroNoEdgeDoesNotAddVertices', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteEdgesGraph.checkRep(ConcreteEdgesGraph.java:45)
+       graph.ConcreteEdgesGraph.<init>(ConcreteEdgesGraph.java:40)
+       graph.ConcreteEdgesGraphTest.emptyInstance(ConcreteEdgesGraphTest.java:24)
+       graph.GraphInstanceTest.testSetZeroNoEdgeDoesNotAddVertices(GraphInstanceTest.java:196)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteEdgesGraphTest:testSetSelfLoop
+    MethodSource [className = 'graph.ConcreteEdgesGraphTest', methodName = 'testSetSelfLoop', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteEdgesGraph.checkRep(ConcreteEdgesGraph.java:45)
+       graph.ConcreteEdgesGraph.<init>(ConcreteEdgesGraph.java:40)
+       graph.ConcreteEdgesGraphTest.emptyInstance(ConcreteEdgesGraphTest.java:24)
+       graph.GraphInstanceTest.testSetSelfLoop(GraphInstanceTest.java:226)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteEdgesGraphTest:testSetNewEdgeAddsVertices
+    MethodSource [className = 'graph.ConcreteEdgesGraphTest', methodName = 'testSetNewEdgeAddsVertices', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteEdgesGraph.checkRep(ConcreteEdgesGraph.java:45)
+       graph.ConcreteEdgesGraph.<init>(ConcreteEdgesGraph.java:40)
+       graph.ConcreteEdgesGraphTest.emptyInstance(ConcreteEdgesGraphTest.java:24)
+       graph.GraphInstanceTest.testSetNewEdgeAddsVertices(GraphInstanceTest.java:134)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteEdgesGraphTest:testAddDuplicateVertex
+    MethodSource [className = 'graph.ConcreteEdgesGraphTest', methodName = 'testAddDuplicateVertex', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteEdgesGraph.checkRep(ConcreteEdgesGraph.java:45)
+       graph.ConcreteEdgesGraph.<init>(ConcreteEdgesGraph.java:40)
+       graph.ConcreteEdgesGraphTest.emptyInstance(ConcreteEdgesGraphTest.java:24)
+       graph.GraphInstanceTest.testAddDuplicateVertex(GraphInstanceTest.java:102)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteEdgesGraphTest:testSetUpdatesWeight
+    MethodSource [className = 'graph.ConcreteEdgesGraphTest', methodName = 'testSetUpdatesWeight', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteEdgesGraph.checkRep(ConcreteEdgesGraph.java:45)
+       graph.ConcreteEdgesGraph.<init>(ConcreteEdgesGraph.java:40)
+       graph.ConcreteEdgesGraphTest.emptyInstance(ConcreteEdgesGraphTest.java:24)
+       graph.GraphInstanceTest.testSetUpdatesWeight(GraphInstanceTest.java:164)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteEdgesGraphTest:testAddToEmptyGraph
+    MethodSource [className = 'graph.ConcreteEdgesGraphTest', methodName = 'testAddToEmptyGraph', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteEdgesGraph.checkRep(ConcreteEdgesGraph.java:45)
+       graph.ConcreteEdgesGraph.<init>(ConcreteEdgesGraph.java:40)
+       graph.ConcreteEdgesGraphTest.emptyInstance(ConcreteEdgesGraphTest.java:24)
+       graph.GraphInstanceTest.testAddToEmptyGraph(GraphInstanceTest.java:84)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteEdgesGraphTest:testRemoveIsolatedVertex
+    MethodSource [className = 'graph.ConcreteEdgesGraphTest', methodName = 'testRemoveIsolatedVertex', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteEdgesGraph.checkRep(ConcreteEdgesGraph.java:45)
+       graph.ConcreteEdgesGraph.<init>(ConcreteEdgesGraph.java:40)
+       graph.ConcreteEdgesGraphTest.emptyInstance(ConcreteEdgesGraphTest.java:24)
+       graph.GraphInstanceTest.testRemoveIsolatedVertex(GraphInstanceTest.java:259)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteEdgesGraphTest:testAddVertexAlreadyAddedBySet
+    MethodSource [className = 'graph.ConcreteEdgesGraphTest', methodName = 'testAddVertexAlreadyAddedBySet', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteEdgesGraph.checkRep(ConcreteEdgesGraph.java:45)
+       graph.ConcreteEdgesGraph.<init>(ConcreteEdgesGraph.java:40)
+       graph.ConcreteEdgesGraphTest.emptyInstance(ConcreteEdgesGraphTest.java:24)
+       graph.GraphInstanceTest.testAddVertexAlreadyAddedBySet(GraphInstanceTest.java:114)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteEdgesGraphTest:testSetNewEdgeOneVertexNew
+    MethodSource [className = 'graph.ConcreteEdgesGraphTest', methodName = 'testSetNewEdgeOneVertexNew', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteEdgesGraph.checkRep(ConcreteEdgesGraph.java:45)
+       graph.ConcreteEdgesGraph.<init>(ConcreteEdgesGraph.java:40)
+       graph.ConcreteEdgesGraphTest.emptyInstance(ConcreteEdgesGraphTest.java:24)
+       graph.GraphInstanceTest.testSetNewEdgeOneVertexNew(GraphInstanceTest.java:155)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteEdgesGraphTest:testInitialVerticesEmpty
+    MethodSource [className = 'graph.ConcreteEdgesGraphTest', methodName = 'testInitialVerticesEmpty', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteEdgesGraph.checkRep(ConcreteEdgesGraph.java:45)
+       graph.ConcreteEdgesGraph.<init>(ConcreteEdgesGraph.java:40)
+       graph.ConcreteEdgesGraphTest.emptyInstance(ConcreteEdgesGraphTest.java:24)
+       graph.GraphInstanceTest.testInitialVerticesEmpty(GraphInstanceTest.java:76)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteEdgesGraphTest:testVerticesTracksChanges
+    MethodSource [className = 'graph.ConcreteEdgesGraphTest', methodName = 'testVerticesTracksChanges', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteEdgesGraph.checkRep(ConcreteEdgesGraph.java:45)
+       graph.ConcreteEdgesGraph.<init>(ConcreteEdgesGraph.java:40)
+       graph.ConcreteEdgesGraphTest.emptyInstance(ConcreteEdgesGraphTest.java:24)
+       graph.GraphInstanceTest.testVerticesTracksChanges(GraphInstanceTest.java:313)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteEdgesGraphTest:testAddSeveralVertices
+    MethodSource [className = 'graph.ConcreteEdgesGraphTest', methodName = 'testAddSeveralVertices', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteEdgesGraph.checkRep(ConcreteEdgesGraph.java:45)
+       graph.ConcreteEdgesGraph.<init>(ConcreteEdgesGraph.java:40)
+       graph.ConcreteEdgesGraphTest.emptyInstance(ConcreteEdgesGraphTest.java:24)
+       graph.GraphInstanceTest.testAddSeveralVertices(GraphInstanceTest.java:92)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteEdgesGraphTest:testSetZeroNoEdgeKeepsOtherEdges
+    MethodSource [className = 'graph.ConcreteEdgesGraphTest', methodName = 'testSetZeroNoEdgeKeepsOtherEdges', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteEdgesGraph.checkRep(ConcreteEdgesGraph.java:45)
+       graph.ConcreteEdgesGraph.<init>(ConcreteEdgesGraph.java:40)
+       graph.ConcreteEdgesGraphTest.emptyInstance(ConcreteEdgesGraphTest.java:24)
+       graph.GraphInstanceTest.testSetZeroNoEdgeKeepsOtherEdges(GraphInstanceTest.java:204)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteEdgesGraphTest:testRemoveVertexWithEdges
+    MethodSource [className = 'graph.ConcreteEdgesGraphTest', methodName = 'testRemoveVertexWithEdges', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteEdgesGraph.checkRep(ConcreteEdgesGraph.java:45)
+       graph.ConcreteEdgesGraph.<init>(ConcreteEdgesGraph.java:40)
+       graph.ConcreteEdgesGraphTest.emptyInstance(ConcreteEdgesGraphTest.java:24)
+       graph.GraphInstanceTest.testRemoveVertexWithEdges(GraphInstanceTest.java:270)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteEdgesGraphTest:testRemoveVertexWithSelfLoop
+    MethodSource [className = 'graph.ConcreteEdgesGraphTest', methodName = 'testRemoveVertexWithSelfLoop', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteEdgesGraph.checkRep(ConcreteEdgesGraph.java:45)
+       graph.ConcreteEdgesGraph.<init>(ConcreteEdgesGraph.java:40)
+       graph.ConcreteEdgesGraphTest.emptyInstance(ConcreteEdgesGraphTest.java:24)
+       graph.GraphInstanceTest.testRemoveVertexWithSelfLoop(GraphInstanceTest.java:289)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteEdgesGraphTest:testRemoveFromEmptyGraph
+    MethodSource [className = 'graph.ConcreteEdgesGraphTest', methodName = 'testRemoveFromEmptyGraph', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteEdgesGraph.checkRep(ConcreteEdgesGraph.java:45)
+       graph.ConcreteEdgesGraph.<init>(ConcreteEdgesGraph.java:40)
+       graph.ConcreteEdgesGraphTest.emptyInstance(ConcreteEdgesGraphTest.java:24)
+       graph.GraphInstanceTest.testRemoveFromEmptyGraph(GraphInstanceTest.java:241)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteEdgesGraphTest:testRemoveThenAddAgain
+    MethodSource [className = 'graph.ConcreteEdgesGraphTest', methodName = 'testRemoveThenAddAgain', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteEdgesGraph.checkRep(ConcreteEdgesGraph.java:45)
+       graph.ConcreteEdgesGraph.<init>(ConcreteEdgesGraph.java:40)
+       graph.ConcreteEdgesGraphTest.emptyInstance(ConcreteEdgesGraphTest.java:24)
+       graph.GraphInstanceTest.testRemoveThenAddAgain(GraphInstanceTest.java:300)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteEdgesGraphTest:testSetSameWeightAgain
+    MethodSource [className = 'graph.ConcreteEdgesGraphTest', methodName = 'testSetSameWeightAgain', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteEdgesGraph.checkRep(ConcreteEdgesGraph.java:45)
+       graph.ConcreteEdgesGraph.<init>(ConcreteEdgesGraph.java:40)
+       graph.ConcreteEdgesGraphTest.emptyInstance(ConcreteEdgesGraphTest.java:24)
+       graph.GraphInstanceTest.testSetSameWeightAgain(GraphInstanceTest.java:175)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteEdgesGraphTest:testSourcesTargetsResultDoesNotExposeGraph
+    MethodSource [className = 'graph.ConcreteEdgesGraphTest', methodName = 'testSourcesTargetsResultDoesNotExposeGraph', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteEdgesGraph.checkRep(ConcreteEdgesGraph.java:45)
+       graph.ConcreteEdgesGraph.<init>(ConcreteEdgesGraph.java:40)
+       graph.ConcreteEdgesGraphTest.emptyInstance(ConcreteEdgesGraphTest.java:24)
+       graph.GraphInstanceTest.testSourcesTargetsResultDoesNotExposeGraph(GraphInstanceTest.java:396)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteEdgesGraphTest:testSourcesTargetsAfterEdgeRemoved
+    MethodSource [className = 'graph.ConcreteEdgesGraphTest', methodName = 'testSourcesTargetsAfterEdgeRemoved', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteEdgesGraph.checkRep(ConcreteEdgesGraph.java:45)
+       graph.ConcreteEdgesGraph.<init>(ConcreteEdgesGraph.java:40)
+       graph.ConcreteEdgesGraphTest.emptyInstance(ConcreteEdgesGraphTest.java:24)
+       graph.GraphInstanceTest.testSourcesTargetsAfterEdgeRemoved(GraphInstanceTest.java:385)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteEdgesGraphTest:testVerticesResultDoesNotExposeGraph
+    MethodSource [className = 'graph.ConcreteEdgesGraphTest', methodName = 'testVerticesResultDoesNotExposeGraph', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteEdgesGraph.checkRep(ConcreteEdgesGraph.java:45)
+       graph.ConcreteEdgesGraph.<init>(ConcreteEdgesGraph.java:40)
+       graph.ConcreteEdgesGraphTest.emptyInstance(ConcreteEdgesGraphTest.java:24)
+       graph.GraphInstanceTest.testVerticesResultDoesNotExposeGraph(GraphInstanceTest.java:324)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteEdgesGraphTest:testSourcesTargetsManyEdges
+    MethodSource [className = 'graph.ConcreteEdgesGraphTest', methodName = 'testSourcesTargetsManyEdges', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteEdgesGraph.checkRep(ConcreteEdgesGraph.java:45)
+       graph.ConcreteEdgesGraph.<init>(ConcreteEdgesGraph.java:40)
+       graph.ConcreteEdgesGraphTest.emptyInstance(ConcreteEdgesGraphTest.java:24)
+       graph.GraphInstanceTest.testSourcesTargetsManyEdges(GraphInstanceTest.java:359)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteEdgesGraphTest:testRemoveMissingVertex
+    MethodSource [className = 'graph.ConcreteEdgesGraphTest', methodName = 'testRemoveMissingVertex', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteEdgesGraph.checkRep(ConcreteEdgesGraph.java:45)
+       graph.ConcreteEdgesGraph.<init>(ConcreteEdgesGraph.java:40)
+       graph.ConcreteEdgesGraphTest.emptyInstance(ConcreteEdgesGraphTest.java:24)
+       graph.GraphInstanceTest.testRemoveMissingVertex(GraphInstanceTest.java:249)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteEdgesGraphTest:testSetNewEdgeBetweenExistingVertices
+    MethodSource [className = 'graph.ConcreteEdgesGraphTest', methodName = 'testSetNewEdgeBetweenExistingVertices', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteEdgesGraph.checkRep(ConcreteEdgesGraph.java:45)
+       graph.ConcreteEdgesGraph.<init>(ConcreteEdgesGraph.java:40)
+       graph.ConcreteEdgesGraphTest.emptyInstance(ConcreteEdgesGraphTest.java:24)
+       graph.GraphInstanceTest.testSetNewEdgeBetweenExistingVertices(GraphInstanceTest.java:144)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteEdgesGraphTest:testSourcesTargetsMissingLabel
+    MethodSource [className = 'graph.ConcreteEdgesGraphTest', methodName = 'testSourcesTargetsMissingLabel', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteEdgesGraph.checkRep(ConcreteEdgesGraph.java:45)
+       graph.ConcreteEdgesGraph.<init>(ConcreteEdgesGraph.java:40)
+       graph.ConcreteEdgesGraphTest.emptyInstance(ConcreteEdgesGraphTest.java:24)
+       graph.GraphInstanceTest.testSourcesTargetsMissingLabel(GraphInstanceTest.java:341)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteEdgesGraphTest:testSourcesTargetsIsolatedVertex
+    MethodSource [className = 'graph.ConcreteEdgesGraphTest', methodName = 'testSourcesTargetsIsolatedVertex', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteEdgesGraph.checkRep(ConcreteEdgesGraph.java:45)
+       graph.ConcreteEdgesGraph.<init>(ConcreteEdgesGraph.java:40)
+       graph.ConcreteEdgesGraphTest.emptyInstance(ConcreteEdgesGraphTest.java:24)
+       graph.GraphInstanceTest.testSourcesTargetsIsolatedVertex(GraphInstanceTest.java:350)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteVerticesGraphTest:testVertexSetTargetZeroRemoves
+    MethodSource [className = 'graph.ConcreteVerticesGraphTest', methodName = 'testVertexSetTargetZeroRemoves', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.Vertex.<init>(ConcreteVerticesGraph.java:118)
+       graph.ConcreteVerticesGraphTest.testVertexSetTargetZeroRemoves(ConcreteVerticesGraphTest.java:135)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteVerticesGraphTest:testVertexGetTargetsIsCopy
+    MethodSource [className = 'graph.ConcreteVerticesGraphTest', methodName = 'testVertexGetTargetsIsCopy', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.Vertex.<init>(ConcreteVerticesGraph.java:118)
+       graph.ConcreteVerticesGraphTest.testVertexGetTargetsIsCopy(ConcreteVerticesGraphTest.java:158)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteVerticesGraphTest:testToStringAfterChanges
+    MethodSource [className = 'graph.ConcreteVerticesGraphTest', methodName = 'testToStringAfterChanges', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteVerticesGraph.checkRep(ConcreteVerticesGraph.java:43)
+       graph.ConcreteVerticesGraph.<init>(ConcreteVerticesGraph.java:38)
+       graph.ConcreteVerticesGraphTest.emptyInstance(ConcreteVerticesGraphTest.java:28)
+       graph.ConcreteVerticesGraphTest.testToStringAfterChanges(ConcreteVerticesGraphTest.java:73)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteVerticesGraphTest:testVertexSetTargetNegativeWeight
+    MethodSource [className = 'graph.ConcreteVerticesGraphTest', methodName = 'testVertexSetTargetNegativeWeight', methodParameterTypes = '']
+    => java.lang.Exception: Unexpected exception, expected<java.lang.IllegalArgumentException> but was<java.lang.RuntimeException>
+       graph.Vertex.<init>(ConcreteVerticesGraph.java:118)
+       graph.ConcreteVerticesGraphTest.testVertexSetTargetNegativeWeight(ConcreteVerticesGraphTest.java:146)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteVerticesGraphTest:testVertexNew
+    MethodSource [className = 'graph.ConcreteVerticesGraphTest', methodName = 'testVertexNew', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.Vertex.<init>(ConcreteVerticesGraph.java:118)
+       graph.ConcreteVerticesGraphTest.testVertexNew(ConcreteVerticesGraphTest.java:102)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteVerticesGraphTest:testVertexEmptyLabel
+    MethodSource [className = 'graph.ConcreteVerticesGraphTest', methodName = 'testVertexEmptyLabel', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.Vertex.<init>(ConcreteVerticesGraph.java:118)
+       graph.ConcreteVerticesGraphTest.testVertexEmptyLabel(ConcreteVerticesGraphTest.java:110)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteVerticesGraphTest:testToStringEmpty
+    MethodSource [className = 'graph.ConcreteVerticesGraphTest', methodName = 'testToStringEmpty', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteVerticesGraph.checkRep(ConcreteVerticesGraph.java:43)
+       graph.ConcreteVerticesGraph.<init>(ConcreteVerticesGraph.java:38)
+       graph.ConcreteVerticesGraphTest.emptyInstance(ConcreteVerticesGraphTest.java:28)
+       graph.ConcreteVerticesGraphTest.testToStringEmpty(ConcreteVerticesGraphTest.java:44)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteVerticesGraphTest:testVertexNullLabel
+    MethodSource [className = 'graph.ConcreteVerticesGraphTest', methodName = 'testVertexNullLabel', methodParameterTypes = '']
+    => java.lang.Exception: Unexpected exception, expected<java.lang.IllegalArgumentException> but was<java.lang.RuntimeException>
+       graph.Vertex.<init>(ConcreteVerticesGraph.java:118)
+       graph.ConcreteVerticesGraphTest.testVertexNullLabel(ConcreteVerticesGraphTest.java:116)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteVerticesGraphTest:testVertexToString
+    MethodSource [className = 'graph.ConcreteVerticesGraphTest', methodName = 'testVertexToString', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.Vertex.<init>(ConcreteVerticesGraph.java:118)
+       graph.ConcreteVerticesGraphTest.testVertexToString(ConcreteVerticesGraphTest.java:169)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteVerticesGraphTest:testVertexSetTargetAddAndUpdate
+    MethodSource [className = 'graph.ConcreteVerticesGraphTest', methodName = 'testVertexSetTargetAddAndUpdate', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.Vertex.<init>(ConcreteVerticesGraph.java:118)
+       graph.ConcreteVerticesGraphTest.testVertexSetTargetAddAndUpdate(ConcreteVerticesGraphTest.java:122)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteVerticesGraphTest:testToStringVerticesOnly
+    MethodSource [className = 'graph.ConcreteVerticesGraphTest', methodName = 'testToStringVerticesOnly', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteVerticesGraph.checkRep(ConcreteVerticesGraph.java:43)
+       graph.ConcreteVerticesGraph.<init>(ConcreteVerticesGraph.java:38)
+       graph.ConcreteVerticesGraphTest.emptyInstance(ConcreteVerticesGraphTest.java:28)
+       graph.ConcreteVerticesGraphTest.testToStringVerticesOnly(ConcreteVerticesGraphTest.java:50)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteVerticesGraphTest:testToStringVerticesAndEdges
+    MethodSource [className = 'graph.ConcreteVerticesGraphTest', methodName = 'testToStringVerticesAndEdges', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteVerticesGraph.checkRep(ConcreteVerticesGraph.java:43)
+       graph.ConcreteVerticesGraph.<init>(ConcreteVerticesGraph.java:38)
+       graph.ConcreteVerticesGraphTest.emptyInstance(ConcreteVerticesGraphTest.java:28)
+       graph.ConcreteVerticesGraphTest.testToStringVerticesAndEdges(ConcreteVerticesGraphTest.java:60)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteVerticesGraphTest:testVertexSetTargetNullTarget
+    MethodSource [className = 'graph.ConcreteVerticesGraphTest', methodName = 'testVertexSetTargetNullTarget', methodParameterTypes = '']
+    => java.lang.Exception: Unexpected exception, expected<java.lang.IllegalArgumentException> but was<java.lang.RuntimeException>
+       graph.Vertex.<init>(ConcreteVerticesGraph.java:118)
+       graph.ConcreteVerticesGraphTest.testVertexSetTargetNullTarget(ConcreteVerticesGraphTest.java:152)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteVerticesGraphTest:testSetZeroRemovesEdge
+    MethodSource [className = 'graph.ConcreteVerticesGraphTest', methodName = 'testSetZeroRemovesEdge', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteVerticesGraph.checkRep(ConcreteVerticesGraph.java:43)
+       graph.ConcreteVerticesGraph.<init>(ConcreteVerticesGraph.java:38)
+       graph.ConcreteVerticesGraphTest.emptyInstance(ConcreteVerticesGraphTest.java:28)
+       graph.GraphInstanceTest.testSetZeroRemovesEdge(GraphInstanceTest.java:184)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteVerticesGraphTest:testSetBothDirections
+    MethodSource [className = 'graph.ConcreteVerticesGraphTest', methodName = 'testSetBothDirections', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteVerticesGraph.checkRep(ConcreteVerticesGraph.java:43)
+       graph.ConcreteVerticesGraph.<init>(ConcreteVerticesGraph.java:38)
+       graph.ConcreteVerticesGraphTest.emptyInstance(ConcreteVerticesGraphTest.java:28)
+       graph.GraphInstanceTest.testSetBothDirections(GraphInstanceTest.java:214)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteVerticesGraphTest:testAddLabelsAreCaseSensitive
+    MethodSource [className = 'graph.ConcreteVerticesGraphTest', methodName = 'testAddLabelsAreCaseSensitive', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteVerticesGraph.checkRep(ConcreteVerticesGraph.java:43)
+       graph.ConcreteVerticesGraph.<init>(ConcreteVerticesGraph.java:38)
+       graph.ConcreteVerticesGraphTest.emptyInstance(ConcreteVerticesGraphTest.java:28)
+       graph.GraphInstanceTest.testAddLabelsAreCaseSensitive(GraphInstanceTest.java:123)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteVerticesGraphTest:testSetZeroNoEdgeDoesNotAddVertices
+    MethodSource [className = 'graph.ConcreteVerticesGraphTest', methodName = 'testSetZeroNoEdgeDoesNotAddVertices', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteVerticesGraph.checkRep(ConcreteVerticesGraph.java:43)
+       graph.ConcreteVerticesGraph.<init>(ConcreteVerticesGraph.java:38)
+       graph.ConcreteVerticesGraphTest.emptyInstance(ConcreteVerticesGraphTest.java:28)
+       graph.GraphInstanceTest.testSetZeroNoEdgeDoesNotAddVertices(GraphInstanceTest.java:196)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteVerticesGraphTest:testSetSelfLoop
+    MethodSource [className = 'graph.ConcreteVerticesGraphTest', methodName = 'testSetSelfLoop', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteVerticesGraph.checkRep(ConcreteVerticesGraph.java:43)
+       graph.ConcreteVerticesGraph.<init>(ConcreteVerticesGraph.java:38)
+       graph.ConcreteVerticesGraphTest.emptyInstance(ConcreteVerticesGraphTest.java:28)
+       graph.GraphInstanceTest.testSetSelfLoop(GraphInstanceTest.java:226)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteVerticesGraphTest:testSetNewEdgeAddsVertices
+    MethodSource [className = 'graph.ConcreteVerticesGraphTest', methodName = 'testSetNewEdgeAddsVertices', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteVerticesGraph.checkRep(ConcreteVerticesGraph.java:43)
+       graph.ConcreteVerticesGraph.<init>(ConcreteVerticesGraph.java:38)
+       graph.ConcreteVerticesGraphTest.emptyInstance(ConcreteVerticesGraphTest.java:28)
+       graph.GraphInstanceTest.testSetNewEdgeAddsVertices(GraphInstanceTest.java:134)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteVerticesGraphTest:testAddDuplicateVertex
+    MethodSource [className = 'graph.ConcreteVerticesGraphTest', methodName = 'testAddDuplicateVertex', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteVerticesGraph.checkRep(ConcreteVerticesGraph.java:43)
+       graph.ConcreteVerticesGraph.<init>(ConcreteVerticesGraph.java:38)
+       graph.ConcreteVerticesGraphTest.emptyInstance(ConcreteVerticesGraphTest.java:28)
+       graph.GraphInstanceTest.testAddDuplicateVertex(GraphInstanceTest.java:102)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteVerticesGraphTest:testSetUpdatesWeight
+    MethodSource [className = 'graph.ConcreteVerticesGraphTest', methodName = 'testSetUpdatesWeight', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteVerticesGraph.checkRep(ConcreteVerticesGraph.java:43)
+       graph.ConcreteVerticesGraph.<init>(ConcreteVerticesGraph.java:38)
+       graph.ConcreteVerticesGraphTest.emptyInstance(ConcreteVerticesGraphTest.java:28)
+       graph.GraphInstanceTest.testSetUpdatesWeight(GraphInstanceTest.java:164)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteVerticesGraphTest:testAddToEmptyGraph
+    MethodSource [className = 'graph.ConcreteVerticesGraphTest', methodName = 'testAddToEmptyGraph', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteVerticesGraph.checkRep(ConcreteVerticesGraph.java:43)
+       graph.ConcreteVerticesGraph.<init>(ConcreteVerticesGraph.java:38)
+       graph.ConcreteVerticesGraphTest.emptyInstance(ConcreteVerticesGraphTest.java:28)
+       graph.GraphInstanceTest.testAddToEmptyGraph(GraphInstanceTest.java:84)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteVerticesGraphTest:testRemoveIsolatedVertex
+    MethodSource [className = 'graph.ConcreteVerticesGraphTest', methodName = 'testRemoveIsolatedVertex', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteVerticesGraph.checkRep(ConcreteVerticesGraph.java:43)
+       graph.ConcreteVerticesGraph.<init>(ConcreteVerticesGraph.java:38)
+       graph.ConcreteVerticesGraphTest.emptyInstance(ConcreteVerticesGraphTest.java:28)
+       graph.GraphInstanceTest.testRemoveIsolatedVertex(GraphInstanceTest.java:259)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteVerticesGraphTest:testAddVertexAlreadyAddedBySet
+    MethodSource [className = 'graph.ConcreteVerticesGraphTest', methodName = 'testAddVertexAlreadyAddedBySet', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteVerticesGraph.checkRep(ConcreteVerticesGraph.java:43)
+       graph.ConcreteVerticesGraph.<init>(ConcreteVerticesGraph.java:38)
+       graph.ConcreteVerticesGraphTest.emptyInstance(ConcreteVerticesGraphTest.java:28)
+       graph.GraphInstanceTest.testAddVertexAlreadyAddedBySet(GraphInstanceTest.java:114)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteVerticesGraphTest:testSetNewEdgeOneVertexNew
+    MethodSource [className = 'graph.ConcreteVerticesGraphTest', methodName = 'testSetNewEdgeOneVertexNew', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteVerticesGraph.checkRep(ConcreteVerticesGraph.java:43)
+       graph.ConcreteVerticesGraph.<init>(ConcreteVerticesGraph.java:38)
+       graph.ConcreteVerticesGraphTest.emptyInstance(ConcreteVerticesGraphTest.java:28)
+       graph.GraphInstanceTest.testSetNewEdgeOneVertexNew(GraphInstanceTest.java:155)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteVerticesGraphTest:testInitialVerticesEmpty
+    MethodSource [className = 'graph.ConcreteVerticesGraphTest', methodName = 'testInitialVerticesEmpty', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteVerticesGraph.checkRep(ConcreteVerticesGraph.java:43)
+       graph.ConcreteVerticesGraph.<init>(ConcreteVerticesGraph.java:38)
+       graph.ConcreteVerticesGraphTest.emptyInstance(ConcreteVerticesGraphTest.java:28)
+       graph.GraphInstanceTest.testInitialVerticesEmpty(GraphInstanceTest.java:76)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteVerticesGraphTest:testVerticesTracksChanges
+    MethodSource [className = 'graph.ConcreteVerticesGraphTest', methodName = 'testVerticesTracksChanges', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteVerticesGraph.checkRep(ConcreteVerticesGraph.java:43)
+       graph.ConcreteVerticesGraph.<init>(ConcreteVerticesGraph.java:38)
+       graph.ConcreteVerticesGraphTest.emptyInstance(ConcreteVerticesGraphTest.java:28)
+       graph.GraphInstanceTest.testVerticesTracksChanges(GraphInstanceTest.java:313)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteVerticesGraphTest:testAddSeveralVertices
+    MethodSource [className = 'graph.ConcreteVerticesGraphTest', methodName = 'testAddSeveralVertices', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteVerticesGraph.checkRep(ConcreteVerticesGraph.java:43)
+       graph.ConcreteVerticesGraph.<init>(ConcreteVerticesGraph.java:38)
+       graph.ConcreteVerticesGraphTest.emptyInstance(ConcreteVerticesGraphTest.java:28)
+       graph.GraphInstanceTest.testAddSeveralVertices(GraphInstanceTest.java:92)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteVerticesGraphTest:testSetZeroNoEdgeKeepsOtherEdges
+    MethodSource [className = 'graph.ConcreteVerticesGraphTest', methodName = 'testSetZeroNoEdgeKeepsOtherEdges', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteVerticesGraph.checkRep(ConcreteVerticesGraph.java:43)
+       graph.ConcreteVerticesGraph.<init>(ConcreteVerticesGraph.java:38)
+       graph.ConcreteVerticesGraphTest.emptyInstance(ConcreteVerticesGraphTest.java:28)
+       graph.GraphInstanceTest.testSetZeroNoEdgeKeepsOtherEdges(GraphInstanceTest.java:204)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteVerticesGraphTest:testRemoveVertexWithEdges
+    MethodSource [className = 'graph.ConcreteVerticesGraphTest', methodName = 'testRemoveVertexWithEdges', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteVerticesGraph.checkRep(ConcreteVerticesGraph.java:43)
+       graph.ConcreteVerticesGraph.<init>(ConcreteVerticesGraph.java:38)
+       graph.ConcreteVerticesGraphTest.emptyInstance(ConcreteVerticesGraphTest.java:28)
+       graph.GraphInstanceTest.testRemoveVertexWithEdges(GraphInstanceTest.java:270)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteVerticesGraphTest:testRemoveVertexWithSelfLoop
+    MethodSource [className = 'graph.ConcreteVerticesGraphTest', methodName = 'testRemoveVertexWithSelfLoop', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteVerticesGraph.checkRep(ConcreteVerticesGraph.java:43)
+       graph.ConcreteVerticesGraph.<init>(ConcreteVerticesGraph.java:38)
+       graph.ConcreteVerticesGraphTest.emptyInstance(ConcreteVerticesGraphTest.java:28)
+       graph.GraphInstanceTest.testRemoveVertexWithSelfLoop(GraphInstanceTest.java:289)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteVerticesGraphTest:testRemoveFromEmptyGraph
+    MethodSource [className = 'graph.ConcreteVerticesGraphTest', methodName = 'testRemoveFromEmptyGraph', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteVerticesGraph.checkRep(ConcreteVerticesGraph.java:43)
+       graph.ConcreteVerticesGraph.<init>(ConcreteVerticesGraph.java:38)
+       graph.ConcreteVerticesGraphTest.emptyInstance(ConcreteVerticesGraphTest.java:28)
+       graph.GraphInstanceTest.testRemoveFromEmptyGraph(GraphInstanceTest.java:241)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteVerticesGraphTest:testRemoveThenAddAgain
+    MethodSource [className = 'graph.ConcreteVerticesGraphTest', methodName = 'testRemoveThenAddAgain', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteVerticesGraph.checkRep(ConcreteVerticesGraph.java:43)
+       graph.ConcreteVerticesGraph.<init>(ConcreteVerticesGraph.java:38)
+       graph.ConcreteVerticesGraphTest.emptyInstance(ConcreteVerticesGraphTest.java:28)
+       graph.GraphInstanceTest.testRemoveThenAddAgain(GraphInstanceTest.java:300)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteVerticesGraphTest:testSetSameWeightAgain
+    MethodSource [className = 'graph.ConcreteVerticesGraphTest', methodName = 'testSetSameWeightAgain', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteVerticesGraph.checkRep(ConcreteVerticesGraph.java:43)
+       graph.ConcreteVerticesGraph.<init>(ConcreteVerticesGraph.java:38)
+       graph.ConcreteVerticesGraphTest.emptyInstance(ConcreteVerticesGraphTest.java:28)
+       graph.GraphInstanceTest.testSetSameWeightAgain(GraphInstanceTest.java:175)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteVerticesGraphTest:testSourcesTargetsResultDoesNotExposeGraph
+    MethodSource [className = 'graph.ConcreteVerticesGraphTest', methodName = 'testSourcesTargetsResultDoesNotExposeGraph', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteVerticesGraph.checkRep(ConcreteVerticesGraph.java:43)
+       graph.ConcreteVerticesGraph.<init>(ConcreteVerticesGraph.java:38)
+       graph.ConcreteVerticesGraphTest.emptyInstance(ConcreteVerticesGraphTest.java:28)
+       graph.GraphInstanceTest.testSourcesTargetsResultDoesNotExposeGraph(GraphInstanceTest.java:396)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteVerticesGraphTest:testSourcesTargetsAfterEdgeRemoved
+    MethodSource [className = 'graph.ConcreteVerticesGraphTest', methodName = 'testSourcesTargetsAfterEdgeRemoved', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteVerticesGraph.checkRep(ConcreteVerticesGraph.java:43)
+       graph.ConcreteVerticesGraph.<init>(ConcreteVerticesGraph.java:38)
+       graph.ConcreteVerticesGraphTest.emptyInstance(ConcreteVerticesGraphTest.java:28)
+       graph.GraphInstanceTest.testSourcesTargetsAfterEdgeRemoved(GraphInstanceTest.java:385)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteVerticesGraphTest:testVerticesResultDoesNotExposeGraph
+    MethodSource [className = 'graph.ConcreteVerticesGraphTest', methodName = 'testVerticesResultDoesNotExposeGraph', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteVerticesGraph.checkRep(ConcreteVerticesGraph.java:43)
+       graph.ConcreteVerticesGraph.<init>(ConcreteVerticesGraph.java:38)
+       graph.ConcreteVerticesGraphTest.emptyInstance(ConcreteVerticesGraphTest.java:28)
+       graph.GraphInstanceTest.testVerticesResultDoesNotExposeGraph(GraphInstanceTest.java:324)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteVerticesGraphTest:testSourcesTargetsManyEdges
+    MethodSource [className = 'graph.ConcreteVerticesGraphTest', methodName = 'testSourcesTargetsManyEdges', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteVerticesGraph.checkRep(ConcreteVerticesGraph.java:43)
+       graph.ConcreteVerticesGraph.<init>(ConcreteVerticesGraph.java:38)
+       graph.ConcreteVerticesGraphTest.emptyInstance(ConcreteVerticesGraphTest.java:28)
+       graph.GraphInstanceTest.testSourcesTargetsManyEdges(GraphInstanceTest.java:359)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteVerticesGraphTest:testRemoveMissingVertex
+    MethodSource [className = 'graph.ConcreteVerticesGraphTest', methodName = 'testRemoveMissingVertex', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteVerticesGraph.checkRep(ConcreteVerticesGraph.java:43)
+       graph.ConcreteVerticesGraph.<init>(ConcreteVerticesGraph.java:38)
+       graph.ConcreteVerticesGraphTest.emptyInstance(ConcreteVerticesGraphTest.java:28)
+       graph.GraphInstanceTest.testRemoveMissingVertex(GraphInstanceTest.java:249)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteVerticesGraphTest:testSetNewEdgeBetweenExistingVertices
+    MethodSource [className = 'graph.ConcreteVerticesGraphTest', methodName = 'testSetNewEdgeBetweenExistingVertices', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteVerticesGraph.checkRep(ConcreteVerticesGraph.java:43)
+       graph.ConcreteVerticesGraph.<init>(ConcreteVerticesGraph.java:38)
+       graph.ConcreteVerticesGraphTest.emptyInstance(ConcreteVerticesGraphTest.java:28)
+       graph.GraphInstanceTest.testSetNewEdgeBetweenExistingVertices(GraphInstanceTest.java:144)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteVerticesGraphTest:testSourcesTargetsMissingLabel
+    MethodSource [className = 'graph.ConcreteVerticesGraphTest', methodName = 'testSourcesTargetsMissingLabel', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteVerticesGraph.checkRep(ConcreteVerticesGraph.java:43)
+       graph.ConcreteVerticesGraph.<init>(ConcreteVerticesGraph.java:38)
+       graph.ConcreteVerticesGraphTest.emptyInstance(ConcreteVerticesGraphTest.java:28)
+       graph.GraphInstanceTest.testSourcesTargetsMissingLabel(GraphInstanceTest.java:341)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+  JUnit Vintage:ConcreteVerticesGraphTest:testSourcesTargetsIsolatedVertex
+    MethodSource [className = 'graph.ConcreteVerticesGraphTest', methodName = 'testSourcesTargetsIsolatedVertex', methodParameterTypes = '']
+    => java.lang.RuntimeException: not implemented
+       graph.ConcreteVerticesGraph.checkRep(ConcreteVerticesGraph.java:43)
+       graph.ConcreteVerticesGraph.<init>(ConcreteVerticesGraph.java:38)
+       graph.ConcreteVerticesGraphTest.emptyInstance(ConcreteVerticesGraphTest.java:28)
+       graph.GraphInstanceTest.testSourcesTargetsIsolatedVertex(GraphInstanceTest.java:350)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+
+Test run finished after 34 ms
+[         5 containers found      ]
+[         0 containers skipped    ]
+[         5 containers started    ]
+[         0 containers aborted    ]
+[         5 containers successful ]
+[         0 containers failed     ]
+[        83 tests found           ]
+[         0 tests skipped         ]
+[        83 tests started         ]
+[         0 tests aborted         ]
+[         2 tests successful      ]
+[        81 tests failed          ]
+
